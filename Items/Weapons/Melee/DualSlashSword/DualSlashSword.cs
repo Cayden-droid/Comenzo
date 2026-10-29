@@ -22,9 +22,9 @@ namespace SecretsOfMana.Items.Weapons.Melee.DualSlashSword
             Item.useTime = 20;
             Item.damage = 375;
             Item.knockBack = 4.5f;
-            Item.width = 40;
-            Item.height = 80;
-            Item.scale = 1f;
+            Item.width = 80;
+            Item.height = 120;
+            Item.scale = 1.5f;
             Item.UseSound = SoundID.Item1;
             Item.rare = ItemRarityID.Pink;
             Item.value = Item.buyPrice(gold: 25);
@@ -83,7 +83,9 @@ namespace SecretsOfMana.Items.Weapons.Melee.DualSlashSword
 
                 Projectile.NewProjectile(source, position, heading, type, damage * 2, knockback, player.whoAmI, 0f);
 
-                return false; // Stops the right click function from beign exectued
+                Item.damage = 375;
+                
+                return false;
             }
 
             float cellingLimit = target.Y;
@@ -113,15 +115,15 @@ namespace SecretsOfMana.Items.Weapons.Melee.DualSlashSword
                 heading *= velocity.Length();
                 heading.Y += Main.rand.Next(-40, 41) * 0.02f;
 
-                Projectile.NewProjectile(source, position, heading, type, damage * i / 4, knockback, player.whoAmI, 0f, cellingLimit);
+                Projectile.NewProjectile(source, position, heading * 1.5f, type, damage * i / 4, knockback, player.whoAmI, 0f, cellingLimit);
 
                 // This section of code is for mirroring the x positon of the projectile
                 // Flips position relative to player.Center
-                Vector2 mirroredPosition = new Vector2(2f * player.Center.X - position.X, position.Y);
+                Vector2 mirroredPosition = -player.Center + new Vector2(Main.rand.NextFloat(401) * player.direction, 600f);
                 // Heading x and y dictate the direction the projectile travels. -heading.x makes it travel in the oppostie direction of the other projectile.
                 Vector2 mirroredHeading = new Vector2(-heading.X, heading.Y);
 
-                Projectile.NewProjectile(source, mirroredPosition, mirroredHeading, type, damage * i / 4, knockback, player.whoAmI, 0f, cellingLimit);
+                Projectile.NewProjectile(source, mirroredPosition, mirroredHeading * 1.5f, type, damage * i / 4, knockback, player.whoAmI, 0f, cellingLimit);
             }
 
             return false;

@@ -13,13 +13,14 @@ namespace SecretsOfMana.Items.Weapons.Melee.DualSlashSword
     {
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 4;
+            Main.projFrames[Projectile.type] = 4;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 32;
-            Projectile.height = 32;
+            Projectile.width = 82;
+            Projectile.height = 82;
+            Projectile.scale = 4f;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee; 
             Projectile.penetrate = 25;
@@ -39,23 +40,28 @@ namespace SecretsOfMana.Items.Weapons.Melee.DualSlashSword
 
         public override void AI()
         {
-            Projectile.localAI[0]++;
-            Player player = Main.player[Projectile.owner];
-            float percentageOfLife = Projectile.localAI[0] / Projectile.ai[1];
-            float direction = Projectile.ai[0];
-
-            float scaleMulti = 0.6f;
-            float scaleAdder = 1f;
-
-            Projectile.scale = scaleAdder + percentageOfLife * scaleMulti;
             
-            float dustRotation = Main.rand.NextFloatDirection() * MathHelper.PiOver2 * 0.7f;
-            Vector2 dustPosition = Projectile.Center + dustRotation.ToRotationVector2() * 84f * Projectile.scale;
-            Vector2 duseVelocity = (dustRotation + Projectile.ai[0] * MathHelper.PiOver2).ToRotationVector2();
+            if (++Projectile.frameCounter >= 14)
+            {
+                Projectile.frameCounter = 0;
+                if (++Projectile.frame >= Main.projFrames[Projectile.type])
+                {
+                    Projectile.frame = 0;
+                }
+            }
 
-            if (Projectile.localAI[0] >= Projectile.ai[1])
+            Projectile.ai[0] += 1f;
+            if (Projectile.ai[0] >= 60f)
             {
                 Projectile.Kill();
+            }
+
+            Projectile.direction = Projectile.spriteDirection = (Projectile.velocity.X > 0f) ? 1 : -1;
+            Projectile.rotation = Projectile.velocity.ToRotation();
+
+            if (Projectile.spriteDirection == -1)
+            {
+                Projectile.rotation += MathHelper.PiOver2;
             }
         }
 
@@ -72,10 +78,6 @@ namespace SecretsOfMana.Items.Weapons.Melee.DualSlashSword
             }
 
             return null;
-        }
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            
         }
     }
 }

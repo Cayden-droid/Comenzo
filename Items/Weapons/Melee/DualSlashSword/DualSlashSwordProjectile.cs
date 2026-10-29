@@ -13,13 +13,14 @@ namespace SecretsOfMana.Items.Weapons.Melee.DualSlashSword
     {
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 4;
+            Main.projFrames[Projectile.type] = 4;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 16;
-            Projectile.height = 16;
+            Projectile.width = 86;
+            Projectile.height = 86;
+            Projectile.scale = 1.6f;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee; 
             Projectile.penetrate = 5;
@@ -29,7 +30,6 @@ namespace SecretsOfMana.Items.Weapons.Melee.DualSlashSword
             Projectile.ignoreWater = true;
             Projectile.ownerHitCheck = true;
             Projectile.ownerHitCheckDistance = 300f;
-            Projectile.usesOwnerMeleeHitCD = true;
             Projectile.stopsDealingDamageAfterPenetrateHits = true;
 
             Projectile.aiStyle = -1;
@@ -39,24 +39,34 @@ namespace SecretsOfMana.Items.Weapons.Melee.DualSlashSword
 
         public override void AI()
         {
-            Projectile.localAI[0]++;
-            Player player = Main.player[Projectile.owner];
-            float percentageOfLife = Projectile.localAI[0] / Projectile.ai[1];
-            float direction = Projectile.ai[0];
 
-            float scaleMulti = 0.6f;
-            float scaleAdder = 1f;
+            if (++Projectile.frameCounter >= 10)
+            {
+                Projectile.frameCounter = 0;
+                if (++Projectile.frame >= Main.projFrames[Projectile.type])
+                {
+                    Projectile.frame = 0;
+                }
+            }
 
-            Projectile.scale = scaleAdder + percentageOfLife * scaleMulti;
-            
-            float dustRotation = Main.rand.NextFloatDirection() * MathHelper.PiOver2 * 0.7f;
-            Vector2 dustPosition = Projectile.Center + dustRotation.ToRotationVector2() * 84f * Projectile.scale;
-            Vector2 duseVelocity = (dustRotation + Projectile.ai[0] * MathHelper.PiOver2).ToRotationVector2();
-
-            if (Projectile.localAI[0] >= Projectile.ai[1])
+            Projectile.ai[0] += 1f;
+            if (Projectile.ai[0] >= 90f)
             {
                 Projectile.Kill();
             }
+
+            Projectile.direction = Projectile.spriteDirection = (Projectile.velocity.X > 0f) ? 1 : -1;
+            Projectile.rotation = Projectile.velocity.ToRotation();
+
+            if (Projectile.spriteDirection == -1)
+            {
+                Projectile.rotation += 90;
+            }
+            else
+            {
+                Projectile.rotation -= 90;
+            }
+
         }
     }
 }
