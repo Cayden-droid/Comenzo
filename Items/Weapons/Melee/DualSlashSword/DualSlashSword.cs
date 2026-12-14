@@ -52,7 +52,6 @@ namespace SecretsOfMana.Items.Weapons.Melee.DualSlashSword
                 Item.width = 40;
                 Item.height = 80;
                 Item.shoot = ModContent.ProjectileType<DualSlashSwordProjectileAlt>();
-
             }
 
             else

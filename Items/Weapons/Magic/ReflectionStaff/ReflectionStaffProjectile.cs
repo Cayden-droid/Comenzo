@@ -11,7 +11,7 @@ namespace SecretsOfMana.Items.Weapons.Magic.ReflectionStaff
     {
         // Placeholder sprite until ReflectionStaffProjectile.png exists
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.AmethystBolt;
-        private const float BounceSpeed = 14f;
+        private const float BounceSpeed = 12.5f;
         private int TargetMirrorSlot
         {
             get => (int)Projectile.ai[0];
@@ -26,7 +26,7 @@ namespace SecretsOfMana.Items.Weapons.Magic.ReflectionStaff
             Projectile.DamageType = DamageClass.Magic;
             Projectile.timeLeft = 600;
             Projectile.tileCollide = false;
-            Projectile.penetrate -1;
+            Projectile.penetrate = -1;
         }
 
         public override void AI()
